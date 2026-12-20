@@ -26,6 +26,7 @@ Não há testes automatizados nem linter. Para validar uma mudança: `npm run bu
 | `src/entry-server.tsx` | Entrada do build SSR: `render()` com `renderToString` e reexporta `greetingInlineScript` |
 | `scripts/prerender.mjs` | Junta tudo no build: injeta o HTML renderizado, o script da saudação e os `preload` das fontes em `dist/index.html`, depois apaga `dist-ssr/` |
 | `scripts/og-image.html` | Modelo da miniatura de compartilhamento (`public/og.jpg`); o passo a passo para gerar de novo está no começo do arquivo |
+| `vercel.json` | Build na Vercel: framework Vite, `npm run build` e saída `dist` (o projeto lá era Next.js; sem ele o deploy falha) |
 | `src/App.tsx` | A página inteira (cabeçalho, apresentação, projetos paralelos, assinatura, rodapé) e os textos longos |
 | `src/content.ts` | Dados editáveis: nome, cargo, status, e-mail, links, projetos paralelos e legenda |
 | `src/greeting.ts` | Saudação do dia ("Bom sábado!", "Boa segunda!") e a versão dela como script inline |

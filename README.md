@@ -46,7 +46,7 @@ Tudo que fica em `public/` é publicado na raiz do site:
 
 Qualquer hospedagem estática serve. Em todas: comando de build `npm run build`, pasta de saída `dist`.
 
-- **Vercel:** importe o repositório; ele detecta o Vite sozinho.
+- **Vercel:** o `vercel.json` na raiz fixa o framework (Vite), o build e a pasta `dist`, e vale mais que o que estiver no painel. Isso importa porque o projeto na Vercel vinha da versão antiga em Next.js: sem esse arquivo, o build falha com `NEXT_NO_VERSION`.
 - **Netlify:** "Add new site" → importe o repositório → build `npm run build`, publish `dist`.
 - **Cloudflare Pages:** framework "Vite" (ou nenhum) → build `npm run build`, saída `dist`.
 
