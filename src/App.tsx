@@ -5,6 +5,7 @@ import { ArrowUpRight, Mail } from './components/Icons'
 import { FigmaSelection } from './components/FigmaSelection'
 import { Signature } from './components/Signature'
 import { SideProjectFan } from './components/SideProjectFan'
+import { SoundToggle } from './components/SoundToggle'
 
 export default function App() {
   const { salutation, day } = greetingFor(new Date())
@@ -15,9 +16,12 @@ export default function App() {
       <div className="wrap">
         <header className="flex items-center justify-between pt-9">
           <a className="mono-link" href={links.github}>{site.handle}</a>
-          <a className="mono-link pill" href={site.resumeUrl}>
-            currículo <ArrowUpRight />
-          </a>
+          <div className="flex items-center gap-2">
+            <SoundToggle />
+            <a className="mono-link pill" href={site.resumeUrl}>
+              currículo <ArrowUpRight />
+            </a>
+          </div>
         </header>
 
         <main>

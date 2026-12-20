@@ -51,6 +51,31 @@ a:focus-visible { outline: 2px solid var(--color-lav); outline-offset: 3px; bord
 .mono-link:hover { color: var(--color-ink); }
 .pill { padding: 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--color-line); background: rgba(255, 255, 255, 0.02); }
 
+/* Botão de som: círculo do mesmo estilo da pílula "currículo", com alvo de 40 px. */
+.sound-toggle {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--color-line); background: rgba(255, 255, 255, 0.02);
+  color: var(--color-muted); transition: color 0.2s;
+}
+.sound-toggle:hover { color: var(--color-ink); }
+.sound-toggle[aria-pressed="false"] { color: var(--color-dim); }
+.sound-toggle[aria-pressed="false"]:hover { color: var(--color-ink); }
+.sound-toggle:focus-visible { outline: 2px solid var(--color-lav); outline-offset: 3px; }
+
+/* Aviso "desativar os sons" ao lado do botão: mostra onde desligar os sons, que vêm ligados.
+   Aparece devagar depois da entrada da página e some na primeira interação (clique, toque ou tecla). Só em telas
+   com mouse e largas (no toque não há sons de hover, e o cabeçalho do celular não tem espaço). */
+.sound { display: inline-flex; align-items: center; gap: 10px; }
+.sound-hint {
+  display: none; font: 400 12px/16px var(--font-mono); color: var(--color-muted); white-space: nowrap;
+  opacity: 0; transform: translateX(4px); pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 601px) {
+  .sound-hint { display: inline; }
+  .sound-hint-show { opacity: 1; transform: none; transition-delay: 1.2s; }
+}
+
 .hero { display: flex; flex-direction: column; padding-top: 96px; }
 
 .greet { position: relative; margin: 0 0 18px; padding-top: 12px; font: 400 14px/20px var(--font-mono); color: var(--color-muted); }
@@ -167,6 +192,44 @@ a:focus-visible { outline: 2px solid var(--color-lav); outline-offset: 3px; bord
   .fan-center { left: 24%; }
 }
 
+/* Entrada da página. Tudo em CSS, roda assim que o HTML chega (não espera o JavaScript).
+   1. Cascata: os blocos da apresentação sobem 8 px enquanto aparecem, um depois do outro.
+      O nome entra cedo e rápido, porque é o maior elemento da página (LCP).
+   2. Rabiscos: cada traço é desenhado com stroke-dashoffset (pathLength = 1), logo depois
+      do texto. O dasharray "2 4" tem folga porque o risco usa non-scaling-stroke.
+   Só `backwards`: quando a animação acaba, voltam as regras normais (hover, transições). */
+.greet, .name, .role, .lead { animation: enter 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.name { animation-delay: 0.06s; }
+.role { animation-delay: 0.14s; }
+.lead { animation-delay: 0.22s; }
+.lead.soft { animation-delay: 0.3s; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+
+.squiggle path, .hand-underline path, .hand-circle path {
+  stroke-dasharray: 2 4;
+  animation: draw var(--draw-t, 0.6s) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--draw-at, 0s) backwards;
+}
+.squiggle path { --draw-at: 0.3s; --draw-t: 0.7s; }
+.squiggle path + path { --draw-at: 0.42s; }
+.status .hand-underline path { --draw-at: 0.5s; --draw-t: 0.5s; }
+.live .hand-underline path { --draw-at: 0.72s; --draw-t: 0.45s; }
+.hand-circle path { --draw-at: 0.85s; --draw-t: 0.75s; }
+@keyframes draw { from { stroke-dashoffset: 2; } to { stroke-dashoffset: 0; } }
+
+/* 3. Cartões distribuídos: escondidos até o leque entrar na tela (SideProjectFan põe
+      .fan-dealt). O do meio sobe e aparece; os dos lados saem de trás dele para as pontas.
+      Se o JavaScript falhar, "fan-fallback" mostra os cartões depois de 3 s. */
+html.js .fan:not(.fan-dealt) .fan-card { opacity: 0; animation: fan-fallback 0.4s 3s forwards; }
+@keyframes fan-fallback { to { opacity: 1; } }
+.fan-dealt .fan-card { animation: deal-center 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.fan-dealt .fan-left { animation-name: deal-left; animation-delay: 0.12s; animation-duration: 0.7s; }
+.fan-dealt .fan-right { animation-name: deal-right; animation-delay: 0.2s; animation-duration: 0.7s; }
+@keyframes deal-center { from { opacity: 0; transform: translateY(16px) rotate(1deg) scale(0.97); } }
+@keyframes deal-left { from { opacity: 0; transform: translateX(58%) rotate(1deg); } 30% { opacity: 1; } }
+@keyframes deal-right { from { opacity: 0; transform: translateX(-58%) rotate(1deg); } 30% { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .fan-card, .figma-box, .live .hand-underline { transition: none; }
+  .fan-card, .figma-box, .live .hand-underline, .sound-toggle, .sound-hint { transition: none; }
+  .greet, .name, .role, .lead, .squiggle path, .hand-underline path, .hand-circle path, .fan-dealt .fan-card { animation: none; }
+  html.js .fan:not(.fan-dealt) .fan-card { opacity: 1; animation: none; }
 }

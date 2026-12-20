@@ -26,6 +26,7 @@ npm run typecheck  # só verifica os tipos
 | Rabiscos (onda, círculo, risco) | `src/components/Doodles.tsx` |
 | Assinatura "Julia B." e a animação de escrita | `src/components/Signature.tsx` e `.sig-*` em `src/index.css` |
 | Seleção estilo Figma no nome | `src/components/FigmaSelection.tsx` e `.figma-*` em `src/index.css` |
+| Sons (cliques ao passar o mouse e clicar) e o botão de som | `src/sound.ts` e `src/components/SoundToggle.tsx` |
 | Título, descrição e imagem de compartilhamento | `index.html` |
 
 Decisões de visual (cores, tipografia, rabiscos, leque de cartões) estão em [`DESIGN.md`](DESIGN.md). Convenções de código e o que não quebrar estão em [`CLAUDE.md`](CLAUDE.md).
@@ -39,7 +40,7 @@ Tudo que fica em `public/` é publicado na raiz do site:
 - **Currículo:** coloque o PDF em `public/curriculo.pdf` (o botão "currículo" já aponta para ele).
 - **Capas dos projetos:** coloque as imagens em `public/projetos/` (de preferência `.webp`, proporção 16:10, 800×500, qualidade ~80; o cartão aparece com uns 330×206 px, então 800×500 fica nítido em telas de alta densidade) e preencha o campo `image` do projeto em `src/content.ts`, por exemplo `image: '/projetos/arkanis.webp'`. Sem imagem, o cartão mostra o nome do projeto.
 - **Imagem de compartilhamento:** `public/og.jpg` (1200×630).
-- **Favicon:** `public/favicon.svg`.
+- **Favicon:** `public/favicon.svg` e `public/apple-touch-icon.png` (180×180, para a tela inicial do iPhone).
 
 ## Publicando
 

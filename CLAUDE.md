@@ -21,7 +21,7 @@ Não há testes automatizados nem linter. Para validar uma mudança: `npm run bu
 
 | Arquivo | Papel |
 |---|---|
-| `index.html` | Modelo da página: `<head>` com SEO/Open Graph e os marcadores `<!--app-html-->` e `<!--greeting-script-->` |
+| `index.html` | Modelo da página: `<head>` com SEO/Open Graph, o script que põe a classe `js` no `<html>` e os marcadores `<!--app-html-->` e `<!--greeting-script-->` |
 | `src/main.tsx` | Entrada do navegador: `hydrateRoot` se o HTML já veio pronto, senão `createRoot` (modo dev) |
 | `src/entry-server.tsx` | Entrada do build SSR: `render()` com `renderToString` e reexporta `greetingInlineScript` |
 | `scripts/prerender.mjs` | Junta tudo no build: injeta o HTML renderizado, o script da saudação e os `preload` das fontes em `dist/index.html`, depois apaga `dist-ssr/` |
@@ -29,10 +29,12 @@ Não há testes automatizados nem linter. Para validar uma mudança: `npm run bu
 | `src/content.ts` | Dados editáveis: nome, cargo, status, e-mail, links, projetos paralelos e legenda |
 | `src/greeting.ts` | Saudação do dia ("Bom sábado!", "Boa segunda!") e a versão dela como script inline |
 | `src/components/FigmaSelection.tsx` | Seleção estilo Figma no hover do nome, com as dimensões medidas no navegador |
-| `src/components/SideProjectFan.tsx` | Os três cartões em leque de "Coisas que faço por fora" |
+| `src/components/SideProjectFan.tsx` | Os três cartões em leque de "Coisas que faço por fora", distribuídos quando entram na tela |
 | `src/components/Doodles.tsx` | SVGs "feitos à mão": onda, círculo e risco sob o status |
 | `src/components/Signature.tsx` | Assinatura "Julia B.", escrita traço a traço quando entra na tela (ordem e tempos em `STROKES` e `DOTS`, velocidade em `SPEED`) |
-| `src/components/Icons.tsx` | Ícones de traço (seta diagonal, envelope) |
+| `src/components/Icons.tsx` | Ícones de traço (seta diagonal, envelope, alto-falante ligado/desligado) |
+| `src/sound.ts` | Sons de interface gerados com Web Audio (sem arquivos): hover em links e no nome, clique, e a preferência salva em `localStorage` |
+| `src/components/SoundToggle.tsx` | Botão de som do cabeçalho e o aviso "desativar os sons"; também liga os listeners de som da página |
 | `src/index.css` | Tokens do `@theme`, fontes e todos os estilos da página |
 
 ## Coisas fáceis de quebrar
@@ -42,6 +44,8 @@ Não há testes automatizados nem linter. Para validar uma mudança: `npm run bu
 - **Hidratação.** Tudo que o `App` renderiza precisa sair igual no Node e no navegador. Nada de `Math.random()`, `window` ou `localStorage` durante a renderização; use `useEffect` para isso.
 - **Pré-carregamento das fontes.** `prerender.mjs` escolhe os arquivos por um regex sobre os nomes do `@fontsource` (`geist-latin-400`, `geist-latin-600`, `geist-mono-latin-400`). Se trocar fonte ou peso em `src/index.css`, atualize esse regex.
 - **`assetsInlineLimit: 0`** no `vite.config.ts` é de propósito: fontes e imagens ficam como arquivos cacheáveis, não em base64 dentro do CSS.
+- **Sons.** Ficam todos em `src/sound.ts`, ligados por listeners no `document` (não em cada componente). Um link ou botão novo já ganha som sozinho; para outro elemento ter o som de "seleção", use o seletor `SELECT_TARGET`. O `AudioContext` só pode ser criado num gesto da pessoa, então não o crie durante a renderização nem no carregamento.
+- **Classe `js` e animações de entrada.** O script inline no `<head>` do `index.html` (`classList.add('js')`) esconde os cartões do leque até `SideProjectFan` pôr `.fan-dealt`. Não remova esse script nem a regra `fan-fallback` (que mostra os cartões em 3s se o JavaScript falhar). Animação de entrada nova: use `animation-fill-mode: backwards`, para as transições de hover voltarem a funcionar no fim, e inclua-a no bloco de movimento reduzido.
 - **Domínio.** `https://juliabresolin.com` aparece em `index.html`, `public/robots.txt` e `public/sitemap.xml`.
 
 ## Convenções
