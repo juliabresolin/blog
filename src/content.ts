@@ -6,7 +6,7 @@ export const site = {
   role: 'Engenheira de Software',
   status: 'aberta a novas oportunidades',
   email: 'juliabresolincontato@gmail.com',
-  // Coloque o PDF em public/curriculo.pdf
+  // PDF em public/curriculo.pdf: para atualizar, troque o arquivo mantendo o nome
   resumeUrl: '/curriculo.pdf',
 }
 

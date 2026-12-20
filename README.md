@@ -37,7 +37,7 @@ A saudação ("Bom sábado!", "Boa segunda!") é calculada no navegador de quem 
 
 Tudo que fica em `public/` é publicado na raiz do site:
 
-- **Currículo:** coloque o PDF em `public/curriculo.pdf` (o botão "currículo" já aponta para ele).
+- **Currículo:** `public/curriculo.pdf` (o botão "currículo" aponta para ele). Para atualizar, substitua o arquivo mantendo o nome.
 - **Capas dos projetos:** coloque as imagens em `public/projetos/` (de preferência `.webp`, proporção 16:10, 800×500, qualidade ~80; o cartão aparece com uns 330×206 px, então 800×500 fica nítido em telas de alta densidade) e preencha o campo `image` do projeto em `src/content.ts`, por exemplo `image: '/projetos/arkanis.webp'`. Sem imagem, o cartão mostra o nome do projeto.
 - **Imagem de compartilhamento:** `public/og.jpg` (1200×630).
 - **Favicon:** `public/favicon.svg` e `public/apple-touch-icon.png` (180×180, para a tela inicial do iPhone).
@@ -62,9 +62,3 @@ Se o domínio for outro, troque `https://juliabresolin.com` em `index.html`, `pu
 4. `scripts/prerender.mjs` usa essa versão para escrever o HTML da página dentro de `dist/index.html`, adiciona o pré-carregamento das fontes e apaga a pasta temporária.
 
 No navegador, o React só "hidrata" esse HTML (liga os eventos), sem redesenhar a página.
-
-## Pendências
-
-- [ ] **Currículo:** `public/curriculo.pdf` ainda não existe, então o botão "currículo" leva a uma página 404. A versão anterior do PDF está no histórico do git: `git show 6beff68^:public/juliabresolin-cv.pdf > public/curriculo.pdf` (confira se está atualizada).
-
-
