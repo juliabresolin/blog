@@ -15,30 +15,11 @@
 <style>
   html,body{margin:0;width:1200px;height:630px;overflow:hidden}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .page{width:1200px;height:630px;min-height:0;position:relative;overflow:hidden}
-  .og-hero{position:absolute;left:55px;top:112px;zoom:1.5;width:400px}
-  .squiggle path,.hand-underline path{stroke-dasharray:none!important;stroke-dashoffset:0!important}
-  .og-hero .greet{margin-bottom:20px}
-  .og-hero .name{white-space:nowrap}
-  .og-url{position:absolute;left:84px;bottom:60px;font:400 20px/28px var(--font-mono);color:var(--color-muted)}
-  .og-fan{position:absolute;right:44px;top:140px;width:570px}
-  .og-fan .fan{height:300px;margin:0}
-  .og-sig{position:absolute;right:64px;bottom:40px;color:var(--color-ink);zoom:1.1}
+  .page{width:1200px;height:630px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .og-sig{color:var(--color-ink);zoom:3;margin:-10px 0 0 -16px}
+  .og-role{margin:22px 0 0;font:400 30px/40px var(--font-sans);letter-spacing:-0.2px;color:var(--color-muted)}
 </style></head>
 <body><div class="page">
-  <div class="og-hero">
-    <p class="greet">
-      <svg aria-hidden="true" class="squiggle" width="132" height="18" viewBox="0 0 132 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 12 C 10 2, 16 2, 22 11 S 34 18, 40 9 S 52 1, 58 10 S 70 18, 76 9 S 88 1, 94 10 S 106 17, 112 9 S 124 3, 130 8"/><path d="M6 15 C 14 8, 20 8, 26 14 S 38 18, 44 12 S 56 7, 62 13 S 74 18, 80 12 S 92 7, 98 13 S 110 17, 118 11" opacity=".55"/></svg>
-      <span>Oi, eu sou a</span>
-    </p>
-    <h1 class="name">Julia Bresolin</h1>
-    <p class="role">Engenheira de Software,<br><span class="status">aberta a novas oportunidades<svg aria-hidden="true" class="hand-underline" viewBox="0 0 200 10" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6.2 C 22 7.6, 48 4.4, 82 5.6 S 140 7.4, 168 4.8 S 192 2.6, 198 3.6" vector-effect="non-scaling-stroke"/></svg></span></p>
-  </div>
-  <div class="og-url">juliabresolin.com</div>
-  <div class="og-fan"><ul class="fan">
-    <li class="fan-card fan-left" style="background:linear-gradient(160deg,#F4B8C830,#1A1830 70%)"><img src="/projetos/overlays.webp" alt=""></li>
-    <li class="fan-card fan-center" style="background:linear-gradient(160deg,#A79FE030,#1A1830 70%)"><img src="/projetos/arkanis.webp" alt=""></li>
-    <li class="fan-card fan-right" style="background:linear-gradient(160deg,#A6E6EA30,#1A1830 70%)"><img src="/projetos/upload-ai.webp" alt=""></li>
-  </ul></div>
   <div class="og-sig"><svg class="sig" width="165" height="70" viewBox="0 0 165 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8 C 44 20, 46 34, 42 46 C 38 58, 26 62, 18 56 C 12 51, 14 44, 22 44"/><path d="M52 40 C 54 50, 58 54, 62 48 C 64 44, 64 40, 63 38 C 64 46, 68 52, 72 46 C 76 40, 79 28, 80 20 C 81 14, 77 14, 77 22 C 77 34, 78 46, 82 50 C 85 52, 88 46, 89 40 C 89 46, 90 51, 94 50 C 98 48, 100 43, 99 40 C 96 36, 90 40, 91 46 C 92 51, 98 49, 101 41 C 101 47, 104 52, 114 45"/><path d="M131 13 C 130 25, 129 38, 127 50"/><path d="M126 17 C 137 9, 152 13, 146 24 C 143 29, 136 31, 131 30 C 144 28, 156 35, 149 45 C 144 52, 133 52, 125 47"/><circle cx="89.5" cy="33" r="1.2" fill="currentColor" stroke="none"/><circle cx="158" cy="48.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+  <p class="og-role">Engenheira de Software</p>
 </div></body></html>

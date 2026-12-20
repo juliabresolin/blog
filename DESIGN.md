@@ -113,7 +113,7 @@ Quando a assinatura entra na tela, ela é escrita na ordem de quem escreve à m�
 
 ## Miniatura de compartilhamento
 
-`public/og.jpg`, 1200×630, aparece quando o link é compartilhado (WhatsApp, LinkedIn, X, Discord...). É a página em miniatura, feita com o CSS e as fontes do site: à esquerda, o rabisco com "Oi, eu sou a", o nome em 72px, o cargo e o "aberta a novas oportunidades" em verde com o risco à mão, e `juliabresolin.com` em mono embaixo; à direita, o leque com os três projetos e a assinatura "Julia B." no canto. Fundo, cores e sombras são os mesmos da página. O texto importante fica na metade esquerda e longe das bordas, porque algumas redes cortam as laterais. Modelo em `scripts/og-image.html`.
+`public/og.jpg`, 1200×630, aparece quando o link é compartilhado (WhatsApp, LinkedIn, X, Discord...). Minimalista: só a assinatura "Julia B." em `--color-ink`, grande e centralizada, e "Engenheira de Software" embaixo em `--color-muted`, sobre o mesmo fundo da página. É feita com o CSS e as fontes do site, a partir de `scripts/og-image.html`. Tudo fica no centro, porque algumas redes cortam as laterais.
 
 ## Favicon
 
