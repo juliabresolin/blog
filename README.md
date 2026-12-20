@@ -39,7 +39,7 @@ Tudo que fica em `public/` é publicado na raiz do site:
 
 - **Currículo:** `public/curriculo.pdf` (o botão "currículo" aponta para ele). Para atualizar, substitua o arquivo mantendo o nome.
 - **Capas dos projetos:** coloque as imagens em `public/projetos/` (de preferência `.webp`, proporção 16:10, 800×500, qualidade ~80; o cartão aparece com uns 330×206 px, então 800×500 fica nítido em telas de alta densidade) e preencha o campo `image` do projeto em `src/content.ts`, por exemplo `image: '/projetos/arkanis.webp'`. Sem imagem, o cartão mostra o nome do projeto.
-- **Imagem de compartilhamento:** `public/og.jpg` (1200×630).
+- **Imagem de compartilhamento:** `public/og.jpg` (1200×630), gerada a partir de `scripts/og-image.html` (o passo a passo está no começo desse arquivo). Ao trocá-la, aumente o `?v=` do `og:image` e do `twitter:image` no `index.html`, senão as redes continuam mostrando a antiga.
 - **Favicon:** `public/favicon.svg` e `public/apple-touch-icon.png` (180×180, para a tela inicial do iPhone).
 
 ## Publicando

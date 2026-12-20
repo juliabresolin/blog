@@ -111,6 +111,10 @@ Quando a assinatura entra na tela, ela é escrita na ordem de quem escreve à m�
 - Roda uma vez só, ao aparecer na tela, não ao carregar a página (ela fica no fim).
 - Sem JavaScript ou com movimento reduzido, a assinatura aparece pronta, sem animação.
 
+## Miniatura de compartilhamento
+
+`public/og.jpg`, 1200×630, aparece quando o link é compartilhado (WhatsApp, LinkedIn, X, Discord...). É a página em miniatura, feita com o CSS e as fontes do site: à esquerda, o rabisco com "Oi, eu sou a", o nome em 72px, o cargo e o "aberta a novas oportunidades" em verde com o risco à mão, e `juliabresolin.com` em mono embaixo; à direita, o leque com os três projetos e a assinatura "Julia B." no canto. Fundo, cores e sombras são os mesmos da página. O texto importante fica na metade esquerda e longe das bordas, porque algumas redes cortam as laterais. Modelo em `scripts/og-image.html`.
+
 ## Favicon
 
 O "J" da assinatura em `--color-ink`, com um ponto lilás (`--color-lav`) no canto, sobre um quadrado arredondado em `--color-bg`. Fica em `public/favicon.svg`. Para iPhone e iPad (tela inicial), `public/apple-touch-icon.png` tem o mesmo desenho em 180×180, com cantos retos (o sistema arredonda) e um pouco menor, para ter margem. Se mudar o SVG, gere o PNG de novo.
